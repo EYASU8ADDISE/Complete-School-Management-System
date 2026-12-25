@@ -4,17 +4,25 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\AttendanceController;
 use App\Http\Controllers\Api\MarkController;
+use App\Http\Controllers\Api\SubjectController;
 
 Route::prefix('v1/group3')->group(function () {
 
     // ==========================================
-    // Attendance Management
-    // Preserve existing Attendance functionality
+    // Module 6: Daily Student Attendance
     // ==========================================
 
     Route::get('/students', [AttendanceController::class, 'getStudents']);
-
     Route::post('/attendances', [AttendanceController::class, 'storeAttendance']);
+
+
+    // ==========================================
+    // Module 1: Curriculum & Subject Management
+    // ==========================================
+
+    Route::get('/subjects', [SubjectController::class, 'index']);
+    Route::post('/subjects', [SubjectController::class, 'store']);
+    Route::delete('/subjects/{id}', [SubjectController::class, 'destroy']);
 
 
     // ==========================================
@@ -26,7 +34,6 @@ Route::prefix('v1/group3')->group(function () {
 
     // Assessment management
     Route::get('/assessments', [MarkController::class, 'getAssessments']);
-
     Route::post('/assessments', [MarkController::class, 'storeAssessment']);
 
     // Get students for a selected assessment

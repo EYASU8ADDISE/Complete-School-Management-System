@@ -603,7 +603,7 @@ export default function MarksEntryPage() {
                   color: '#666',
                   marginTop: '15px',
                 }}>
-                  Each student's status is saved independently.
+                  Each student&apos;s status is saved independently.
                   Locked marks cannot be changed.
                 </p>
 
