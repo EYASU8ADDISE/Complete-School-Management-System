@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 import SubjectsPage from './pages/SubjectsPage';
+import GradingPage from './pages/GradingPage';
 
 const API_BASE = 'http://' + '127.0.0.1:8000' + '/api/v1/group3';
 
@@ -9,7 +10,7 @@ const MODULES = [
   { id: 'assignments', label: '2. Teacher Assignment', ready: false },
   { id: 'timetable', label: '3. Class Timetable', ready: false },
   { id: 'exams', label: '4. Exam Schedule', ready: false },
-  { id: 'grading', label: '5. Grading Policies', ready: false },
+  { id: 'grading', label: '5. Grading Management', ready: true },
   { id: 'attendance', label: '6. Daily Attendance', ready: true },
   { id: 'homework', label: '7. Homework & Tasks', ready: false },
   { id: 'marks', label: '8. Assessments & Marks', ready: false },
@@ -88,6 +89,8 @@ export default function App() {
       <main style={{ flex: 1, padding: '28px 36px', maxWidth: '960px' }}>
         {activeTab === 'subjects' && <SubjectsPage />}
 
+        {activeTab === 'grading' && <GradingPage />}
+
         {activeTab === 'attendance' && (
           <div>
             <div style={{ backgroundColor: 'var(--brand-pale-mint)', padding: '20px 24px', borderRadius: '10px', marginBottom: '20px', border: '1px solid var(--brand-sage-green)' }}>
@@ -142,7 +145,7 @@ export default function App() {
           </div>
         )}
 
-        {activeTab !== 'subjects' && activeTab !== 'attendance' && (
+        {activeTab !== 'subjects' && activeTab !== 'grading' && activeTab !== 'attendance' && (
           <div style={{ backgroundColor: 'var(--neutral-pure-white)', padding: '32px', borderRadius: '10px', border: '1px solid var(--neutral-soft-gray)' }}>
             <h2 style={{ marginTop: 0, color: 'var(--brand-deep-green)' }}>{MODULES.find((m) => m.id === activeTab)?.label}</h2>
             <p style={{ color: 'var(--text-secondary)' }}>Assigned team member module — connect your React page component here once merged to <code>dev</code>.</p>
