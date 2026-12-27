@@ -1,0 +1,40 @@
+:root {
+  /* 1. Primary Brand Palette */
+  --brand-dark-forest: #051F20;
+  --brand-dark-emerald: #0B2B26;
+  --brand-deep-green: #163832;
+  --brand-forest-green: #235347;
+  --brand-sage-green: #8EB69B;
+  --brand-pale-mint: #DAF1DE;
+
+  /* 2. Neutral Colors (60/30/10 Rule) */
+  --neutral-smoke-white: #F5F5F5; /* 60% Main Background */
+  --neutral-pure-white: #FFFFFF;  /* Cards, Surfaces */
+  --neutral-soft-gray: #E5E7E5;   /* Borders, Dividers */
+  --neutral-gray-green: #94A39A;  /* Muted Text */
+
+  /* 3. Typography Colors */
+  --text-primary: #163832;
+  --text-secondary: #526B5D;
+  --text-muted: #94A39A;
+  --text-on-dark: #F5F5F5;
+  --link-color: #235347;
+  --link-hover: #163832;
+
+  /* 4. Semantic / Alert Colors */
+  --alert-success-bg: #E8F5EC;
+  --alert-success-text: #216A3B;
+  --alert-warning-bg: #FFF4DE;
+  --alert-warning-text: #8A570A;
+  --alert-error-bg: #FCE9E9;
+  --alert-error-text: #A52F2F;
+  --alert-info-bg: #E8F0FC;
+  --alert-info-text: #1E4F91;
+}
+
+body {
+  margin: 0;
+  background-color: var(--neutral-smoke-white);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, sans-serif;
+}
