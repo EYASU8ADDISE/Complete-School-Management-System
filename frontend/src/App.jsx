@@ -1,14 +1,16 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 import SubjectsPage from './pages/SubjectsPage';
+import ExamSchedulePage from './pages/Examschedulepage.jsx';
 
 const API_BASE = 'http://' + '127.0.0.1:8000' + '/api/v1/group3';
 
 const MODULES = [
   { id: 'subjects', label: '1. Subjects & Curriculum', ready: true },
   { id: 'assignments', label: '2. Teacher Assignment', ready: false },
-  { id: 'timetable', label: '3. Class Timetable', ready: false },
-  { id: 'exams', label: '4. Exam Schedule', ready: false },
+{ id: 'exams', label: '4. Exam Schedule', ready: true },
+{ id: 'timetable', label: '3. Class Timetable', ready: false },
+  
   { id: 'grading', label: '5. Grading Policies', ready: false },
   { id: 'attendance', label: '6. Daily Attendance', ready: true },
   { id: 'homework', label: '7. Homework & Tasks', ready: false },
@@ -87,6 +89,7 @@ export default function App() {
       {/* Main Content Area */}
       <main style={{ flex: 1, padding: '28px 36px', maxWidth: '960px' }}>
         {activeTab === 'subjects' && <SubjectsPage />}
+        {activeTab === 'exams' && <ExamSchedulePage />}
 
         {activeTab === 'attendance' && (
           <div>
