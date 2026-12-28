@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import axios from 'axios';
 import MarksEntryPage from './pages/MarksEntryPage';
 import SubjectsPage from './pages/SubjectsPage';
+import ExamSchedulePage from './pages/Examschedulepage.jsx';
 import TeacherAssignmentPage from './pages/TeacherAssignmentPage';
 import ClassTimetablePage from './pages/ClassTimetablePage';
 
