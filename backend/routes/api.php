@@ -68,3 +68,14 @@ Route::prefix('v1/group3')->group(function () {
     Route::post('/marks', [MarkController::class, 'storeMarks']);
 
 });
+<?php
+
+use App\Http\Controllers\Api\MarksApprovalController;
+use Illuminate\Support\Facades\Route;
+
+Route::prefix('v1/group3')->group(function () {
+    Route::get('/marks-approval', [MarksApprovalController::class, 'index']);
+    Route::post('/marks-approval/{id}/lock', [MarksApprovalController::class, 'approveAndLock']);
+    Route::post('/marks-approval/bulk-lock', [MarksApprovalController::class, 'bulkLock']);
+    Route::post('/marks-approval/{id}/reject', [MarksApprovalController::class, 'reject']);
+});

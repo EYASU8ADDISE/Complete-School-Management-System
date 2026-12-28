@@ -4,7 +4,7 @@ import axios from 'axios';
 import MarksEntryPage from './pages/MarksEntryPage';
 import SubjectsPage from './pages/SubjectsPage';
 import GradingPage from './pages/GradingPage';
-
+import MarksApprovalPage from './pages/MarksApprovalPage';
 const API_BASE = 'http://' + '127.0.0.1:8000' + '/api/v1/group3';
 
 const MODULES = [
