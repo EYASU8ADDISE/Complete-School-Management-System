@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\AttendanceController;
 use App\Http\Controllers\Api\MarkController;
 use App\Http\Controllers\Api\SubjectController;
+use App\Http\Controllers\Api\TeacherAssignmentController;
 use App\Http\Controllers\Api\ClassTimetableController;
 
 Route::prefix('v1/group3')->group(function () {

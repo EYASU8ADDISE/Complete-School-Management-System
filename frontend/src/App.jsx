@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import axios from 'axios';
 import MarksEntryPage from './pages/MarksEntryPage';
 import SubjectsPage from './pages/SubjectsPage';
+import TeacherAssignmentPage from './pages/TeacherAssignmentPage';
 import ClassTimetablePage from './pages/ClassTimetablePage';
 
 const API_BASE = 'http://' + '127.0.0.1:8000' + '/api/v1/group3';
