@@ -3,13 +3,14 @@ import { useState, useEffect } from 'react';
 import axios from 'axios';
 import MarksEntryPage from './pages/MarksEntryPage';
 import SubjectsPage from './pages/SubjectsPage';
+import ClassTimetablePage from './pages/ClassTimetablePage';
 
 const API_BASE = 'http://' + '127.0.0.1:8000' + '/api/v1/group3';
 
 const MODULES = [
   { id: 'subjects', label: '1. Subjects & Curriculum', ready: true },
   { id: 'assignments', label: '2. Teacher Assignment', ready: false },
-  { id: 'timetable', label: '3. Class Timetable', ready: false },
+  { id: 'timetable', label: '3. Class Timetable', ready: true },
   { id: 'exams', label: '4. Exam Schedule', ready: false },
   { id: 'grading', label: '5. Grading Policies', ready: false },
   { id: 'attendance', label: '6. Daily Attendance', ready: true },
@@ -22,7 +23,7 @@ const MODULES = [
 ];
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState('subjects');
+  const [activeTab, setActiveTab] = useState('timetable');
   const [students, setStudents] = useState([]);
   const [date, setDate] = useState(new Date().toISOString().split('T')[0]);
   const [attendance, setAttendance] = useState({});
@@ -141,6 +142,7 @@ export default function App() {
 
         {/* Module 1: Subjects & Curriculum */}
         {activeTab === 'subjects' && <SubjectsPage />}
+        {activeTab === 'timetable' && <ClassTimetablePage />}
 
         {/* Module 6: Daily Student Attendance */}
         {activeTab === 'attendance' && (

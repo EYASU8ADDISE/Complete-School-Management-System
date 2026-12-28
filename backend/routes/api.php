@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\AttendanceController;
 use App\Http\Controllers\Api\MarkController;
 use App\Http\Controllers\Api\SubjectController;
+use App\Http\Controllers\Api\ClassTimetableController;
 
 Route::prefix('v1/group3')->group(function () {
 
@@ -24,6 +25,10 @@ Route::prefix('v1/group3')->group(function () {
     Route::post('/subjects', [SubjectController::class, 'store']);
     Route::delete('/subjects/{id}', [SubjectController::class, 'destroy']);
 
+    // Module 3: Class Timetable
+    Route::get('/timetables', [ClassTimetableController::class, 'index']);
+    Route::post('/timetables', [ClassTimetableController::class, 'store']);
+    Route::delete('/timetables/{id}', [ClassTimetableController::class, 'destroy']);
 
     // ==========================================
     // Member 7: Assessment & Marks Management
