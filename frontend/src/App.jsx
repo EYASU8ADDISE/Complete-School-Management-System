@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import axios from 'axios';
 import SubjectsPage from './pages/SubjectsPage';
 import GradingPage from './pages/GradingPage';
-
+import MarksApprovalPage from './pages/MarksApprovalPage';
 const API_BASE = 'http://' + '127.0.0.1:8000' + '/api/v1/group3';
 
 const MODULES = [
@@ -55,7 +55,9 @@ export default function App() {
   };
 
   return (
-    <div style={{ display: 'flex', minHeight: '100vh', backgroundColor: 'var(--neutral-smoke-white)' }}>
+    <div style={{ display: 'flex', minHeight: '100vh', backgroundColor: 'var(--neutral-smoke-white)' }}
+    >
+      <MarksApprovalPage />
       {/* Left Sidebar - Dark Forest (#051F20) */}
       <aside style={{ width: '260px', backgroundColor: 'var(--brand-dark-forest)', color: 'var(--text-on-dark)', padding: '20px 14px', flexShrink: 0 }}>
         <div style={{ fontWeight: 'bold', fontSize: '18px', padding: '0 10px 16px', borderBottom: '1px solid var(--brand-deep-green)' }}>
