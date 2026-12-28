@@ -3,9 +3,7 @@ import { useState, useEffect } from 'react';
 import axios from 'axios';
 import MarksEntryPage from './pages/MarksEntryPage';
 import SubjectsPage from './pages/SubjectsPage';
-import ExamSchedulePage from './pages/Examschedulepage.jsx';
-import TeacherAssignmentPage from './pages/TeacherAssignmentPage';
-import ClassTimetablePage from './pages/ClassTimetablePage';
+import GradingPage from './pages/GradingPage';
 
 const API_BASE = 'http://' + '127.0.0.1:8000' + '/api/v1/group3';
 
@@ -14,7 +12,7 @@ const MODULES = [
   { id: 'assignments', label: '2. Teacher Assignment', ready: false },
   { id: 'timetable', label: '3. Class Timetable', ready: true },
   { id: 'exams', label: '4. Exam Schedule', ready: false },
-  { id: 'grading', label: '5. Grading Policies', ready: false },
+  { id: 'grading', label: '5. Grading Management', ready: true },
   { id: 'attendance', label: '6. Daily Attendance', ready: true },
   { id: 'homework', label: '7. Homework & Tasks', ready: false },
   { id: 'marks', label: '8. Assessments & Marks', ready: true },
@@ -146,7 +144,8 @@ export default function App() {
         {activeTab === 'subjects' && <SubjectsPage />}
         {activeTab === 'timetable' && <ClassTimetablePage />}
 
-        {/* Module 6: Daily Student Attendance */}
+        {activeTab === 'grading' && <GradingPage />}
+
         {activeTab === 'attendance' && (
           <div>
             <div style={{
@@ -325,33 +324,12 @@ export default function App() {
           </div>
         )}
 
-        {/* Member 7: Assessment & Marks Management */}
-        {activeTab === 'marks' && <MarksEntryPage />}
-
-        {/* Other Team Modules */}
-        {activeTab !== 'subjects' &&
-          activeTab !== 'attendance' &&
-          activeTab !== 'marks' && (
-            <div style={{
-              backgroundColor: 'var(--neutral-pure-white)',
-              padding: '32px',
-              borderRadius: '10px',
-              border: '1px solid var(--neutral-soft-gray)',
-            }}>
-              <h2 style={{
-                marginTop: 0,
-                color: 'var(--brand-deep-green)',
-              }}>
-                {MODULES.find((m) => m.id === activeTab)?.label}
-              </h2>
-
-              <p style={{ color: 'var(--text-secondary)' }}>
-                Assigned team member module — connect its React page component
-                when that module is integrated.
-              </p>
-            </div>
-          )}
-
+        {activeTab !== 'subjects' && activeTab !== 'grading' && activeTab !== 'attendance' && (
+          <div style={{ backgroundColor: 'var(--neutral-pure-white)', padding: '32px', borderRadius: '10px', border: '1px solid var(--neutral-soft-gray)' }}>
+            <h2 style={{ marginTop: 0, color: 'var(--brand-deep-green)' }}>{MODULES.find((m) => m.id === activeTab)?.label}</h2>
+            <p style={{ color: 'var(--text-secondary)' }}>Assigned team member module — connect your React page component here once merged to <code>dev</code>.</p>
+          </div>
+        )}
       </main>
     </div>
   );
