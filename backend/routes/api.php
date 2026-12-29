@@ -2,6 +2,7 @@
 <?php
 
 use App\Http\Controllers\Api\AttendanceController;
+use App\Http\Controllers\Api\ReportCardController;
 use App\Http\Controllers\Api\GradingController;
 use App\Http\Controllers\Api\SubjectController;
 use Illuminate\Support\Facades\Route;
@@ -69,6 +70,12 @@ Route::prefix('v1/group3')->group(function () {
 
     // Save student marks
     Route::post('/marks', [MarkController::class, 'storeMarks']);
+
+    // Module 10: Report cards and transcripts
+    Route::get('/report-cards', [ReportCardController::class, 'index']);
+    Route::post('/report-cards/generate', [ReportCardController::class, 'generate']);
+    Route::get('/report-cards/{reportCard}', [ReportCardController::class, 'show'])->whereNumber('reportCard');
+    Route::get('/students/{student}/transcript', [ReportCardController::class, 'transcript'])->whereNumber('student');
 
 });
 

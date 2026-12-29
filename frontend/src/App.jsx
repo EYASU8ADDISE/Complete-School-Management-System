@@ -7,6 +7,7 @@ import ExamSchedulePage from './pages/ExamSchedulePage';
 import GradingPage from './pages/GradingPage';
 import MarksEntryPage from './pages/MarksEntryPage';
 import MarksApprovalPage from './pages/MarksApprovalPage';
+import ReportCardPage from './pages/ReportCardPage';
 
 const API_BASE = 'http://' + '127.0.0.1:8000' + '/api/v1/group3';
 
@@ -20,7 +21,7 @@ const MODULES = [
   { id: 'homework', label: '7. Homework & Tasks', ready: false },
   { id: 'marks', label: '8. Assessments & Marks', ready: true },
   { id: 'approval', label: '9. Marks Moderation/Lock', ready: true },
-  { id: 'reports', label: '10. Report Cards', ready: false },
+  { id: 'reports', label: '10. Report Cards & Transcripts', ready: true },
   { id: 'ranking', label: '11. Class Ranking', ready: false },
   { id: 'analytics', label: '12. Promotion & Analytics', ready: false },
 ];
@@ -99,6 +100,7 @@ export default function App() {
         {activeTab === 'grading' && <GradingPage />}
         {activeTab === 'marks' && <MarksEntryPage />}
         {activeTab === 'approval' && <MarksApprovalPage />}
+        {activeTab === 'reports' && <ReportCardPage />}
 
         {activeTab === 'attendance' && (
           <div>
@@ -154,7 +156,7 @@ export default function App() {
           </div>
         )}
 
-        {!['subjects', 'assignments', 'timetable', 'exams', 'grading', 'attendance', 'marks', 'approval'].includes(activeTab) && (
+        {!['subjects', 'assignments', 'timetable', 'exams', 'grading', 'attendance', 'marks', 'approval', 'reports'].includes(activeTab) && (
           <div style={{ backgroundColor: 'var(--neutral-pure-white)', padding: '32px', borderRadius: '10px', border: '1px solid var(--neutral-soft-gray)' }}>
             <h2 style={{ marginTop: 0, color: 'var(--brand-deep-green)' }}>{MODULES.find((m) => m.id === activeTab)?.label}</h2>
             <p style={{ color: 'var(--text-secondary)' }}>Assigned team member module — connect your React page component here once merged to <code>dev</code>.</p>
