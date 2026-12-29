@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\MarkController;
 use App\Http\Controllers\Api\TeacherAssignmentController;
 use App\Http\Controllers\Api\ClassTimetableController;
-
+use App\Http\Controllers\Api\ClassRankingController;
 Route::prefix('v1/group3')->group(function () {
 
     // ==========================================
@@ -17,6 +17,11 @@ Route::prefix('v1/group3')->group(function () {
 
     Route::get('/students', [AttendanceController::class, 'getStudents']);
     Route::post('/attendances', [AttendanceController::class, 'storeAttendance']);
+// Module 10: Class Ranking 
+Route::get('/class-ranking/options', [ClassRankingController::class, 'options']);
+Route::get('/class-ranking', [ClassRankingController::class, 'index']);
+Route::post('/class-ranking/calculate', [ClassRankingController::class, 'calculate']);
+
 
 
     // ==========================================
