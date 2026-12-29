@@ -471,4 +471,5 @@ const MarksApprovalPage = () => {
     </div>
   );
 };
+export default MarksApprovalPage;
 

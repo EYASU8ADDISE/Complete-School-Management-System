@@ -6,7 +6,6 @@ use App\Http\Controllers\Api\GradingController;
 use App\Http\Controllers\Api\SubjectController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\MarkController;
-use App\Http\Controllers\Api\SubjectController;
 use App\Http\Controllers\Api\TeacherAssignmentController;
 use App\Http\Controllers\Api\ClassTimetableController;
 
@@ -23,6 +22,10 @@ Route::prefix('v1/group3')->group(function () {
     // ==========================================
     // Module 1: Curriculum & Subject Management
     // ==========================================
+    // Module 2: Teacher Assignment
+    Route::get('/teacher-assignments', [TeacherAssignmentController::class, 'index']);
+    Route::post('/teacher-assignments', [TeacherAssignmentController::class, 'store']);
+    Route::delete('/teacher-assignments/{id}', [TeacherAssignmentController::class, 'destroy']);
 
     Route::get('/subjects', [SubjectController::class, 'index']);
     Route::post('/subjects', [SubjectController::class, 'store']);
@@ -68,10 +71,9 @@ Route::prefix('v1/group3')->group(function () {
     Route::post('/marks', [MarkController::class, 'storeMarks']);
 
 });
-<?php
 
 use App\Http\Controllers\Api\MarksApprovalController;
-use Illuminate\Support\Facades\Route;
+
 
 Route::prefix('v1/group3')->group(function () {
     Route::get('/marks-approval', [MarksApprovalController::class, 'index']);
