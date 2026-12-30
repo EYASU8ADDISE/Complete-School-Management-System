@@ -3,9 +3,11 @@
 use App\Http\Controllers\Api\AttendanceController;
 use App\Http\Controllers\Api\GradingController;
 use App\Http\Controllers\Api\SubjectController;
+use App\Http\Controllers\Api\AcademicAnalyticsController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1/group3')->group(function () {
+
     // Module 6: Daily Student Attendance
     Route::get('/students', [AttendanceController::class, 'getStudents']);
     Route::post('/attendances', [AttendanceController::class, 'storeAttendance']);
@@ -23,4 +25,8 @@ Route::prefix('v1/group3')->group(function () {
     Route::post('/grading-policies/{id}/calculate', [GradingController::class, 'calculate']);
     Route::put('/grading-policies/{id}', [GradingController::class, 'update']);
     Route::delete('/grading-policies/{id}', [GradingController::class, 'destroy']);
+
+    // Module 11: Promotion & Academic Analytics
+    Route::get('/analytics', [AcademicAnalyticsController::class, 'index']);
+
 });
